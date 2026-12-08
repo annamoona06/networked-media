@@ -1,0 +1,52 @@
+{% extends "layout.njk" %}
+
+{% block body %}
+<main id="game">
+  
+
+  <section id="profile" class="panel">
+    {% for label, value in profile %}
+    <p>{{ label }}: {{ value }}</p>
+    {% endfor %}
+  </section>
+
+  <section id="view" class="panel" style="background: {{ scene }} center / cover no-repeat">
+    {% if portrait %}
+    <img id="portrait" src="{{ portrait }}" alt="">
+    {% endif %}
+  </section>
+
+  <section id="side" class="panel">
+    {% if figure %}
+    <img id="figure" src="{{ figure }}" alt="">
+    {% endif %}
+  </section>
+
+  <section id="dialogue-box" class="panel">
+    {% if avatar %}
+    <img id="avatar" src="{{ avatar }}" alt="">
+    {% endif %}
+
+    {% if line.speaker %}
+    <h2 id="dialogue-header">{{ line.speaker }}</h2>
+    {% endif %}
+
+    <p id="dialogue-content">{{ line.text }}</p>
+
+    {% if line.next and not line.choices %}
+    <a id="next-indicator" href="/talk/{{ line.next }}" aria-label="Continue">&#9660;</a>
+    {% endif %}
+  </section>
+
+  <nav id="choices" class="panel">
+    {% for choice in line.choices %}
+    <a class="choice" href="/talk/{{ choice.next }}">{{ choice.label }}</a>
+    {% endfor %}
+  </nav>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/js/dialogue.js"></script>
+{% endblock %}

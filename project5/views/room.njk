@@ -1,0 +1,93 @@
+{% extends "layout.njk" %}
+
+{% block body %}
+<main id="desk">
+
+  <img id="desktop" src="/images/room/desktop.png" alt=""
+       style="position: absolute; left: -322px; top: 0px; width: 643px; height: 643px; opacity: 0.8; border: 1px solid white;">
+
+  {% if not fileOpen %}
+
+    <form method="POST" action="/click" class="spot"
+          style="position: absolute; left: 447px; top: 8px; width: 469px; height: 627px;">
+      <input type="hidden" name="thing" value="envelope">
+      <button type="submit" aria-label="Case file envelope"><img src="/images/room/envelope_closed.png" alt=""></button>
+    </form>
+
+    <a href="/about" class="spot" aria-label="Folder: about"
+       style="position: absolute; left: 19px; top: 26px; width: 81px; height: 69px;">
+      <img src="/images/room/folder.png" alt="">
+    </a>
+
+    <a href="/construction" class="spot" aria-label="Folder: under construction"
+       style="position: absolute; left: 19px; top: 95px; width: 81px; height: 69px;">
+      <img src="/images/room/folder.png" alt="">
+    </a>
+
+    <a href="/talk" class="spot" aria-label="Folder: interrogation"
+       style="position: absolute; left: 19px; top: 164px; width: 81px; height: 69px;">
+      <img src="/images/room/folder.png" alt="">
+    </a>
+
+  {% else %}
+
+    <form method="POST" action="/click" class="spot"
+          style="position: absolute; left: 298px; top: 15px; width: 469px; height: 628px;">
+      <input type="hidden" name="thing" value="envelope">
+      <button type="submit" aria-label="Close the envelope"><img src="/images/room/envelope_open.png" alt=""></button>
+    </form>
+
+    <form method="POST" action="/click" class="spot"
+          style="position: absolute; left: 732px; top: 68px; width: 262px; height: 175px;">
+      <input type="hidden" name="thing" value="dianaFile">
+      <button type="submit" aria-label="Diana's record card"><img src="/images/room/diana_card.png" alt=""></button>
+    </form>
+
+    <form method="POST" action="/click" class="spot"
+          style="position: absolute; left: 735px; top: 248px; width: 259px; height: 161px;">
+      <input type="hidden" name="thing" value="fingerprints">
+      <button type="submit" aria-label="Fingerprint record"><img src="/images/room/fingerprints.png" alt=""></button>
+    </form>
+
+    {% if not keyTaken %}
+    <form method="POST" action="/click" class="spot"
+          style="position: absolute; left: 824px; top: 483px; width: 170px; height: 113px;">
+      <input type="hidden" name="thing" value="hotelKey">
+      <button type="submit" aria-label="Hotel room key"><img src="/images/room/hotel_key.png" alt=""></button>
+    </form>
+    {% endif %}
+
+    <a href="/about" class="spot" aria-label="Folder: about"
+       style="position: absolute; left: 15px; top: 15px; width: 81px; height: 69px;">
+      <img src="/images/room/folder.png" alt="">
+    </a>
+
+    <a href="/construction" class="spot" aria-label="Folder: under construction"
+       style="position: absolute; left: 15px; top: 84px; width: 81px; height: 69px;">
+      <img src="/images/room/folder.png" alt="">
+    </a>
+
+    <a href="/talk" class="spot" aria-label="Folder: interrogation"
+       style="position: absolute; left: 15px; top: 153px; width: 81px; height: 69px;">
+      <img src="/images/room/folder.png" alt="">
+    </a>
+
+  {% endif %}
+
+  {% if message %}
+  <div id="msg">{{ message }}</div>
+  {% endif %}
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function fitDesk() {
+    let scale = Math.min(window.innerWidth / 1027, window.innerHeight / 643);
+    document.getElementById("desk").style.setProperty("--scale", scale);
+  }
+  fitDesk();
+  window.addEventListener("resize", fitDesk);
+</script>
+{% endblock %}

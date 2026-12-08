@@ -1,0 +1,191 @@
+:root {
+  --font: 'Pixelify Sans', monospace;
+  --text: #ffffff;
+  --accent: #ffd84a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--text);
+  font-family: var(--font);
+}
+
+   #desk {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1027px;
+  height: 643px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  background: #000;
+  overflow: hidden;
+  font-size: 15px;
+}
+
+#desktop { image-rendering: pixelated; }
+
+/* pictures */
+.spot { margin: 0; display: block; }
+.spot button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: inherit;
+}
+.spot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: filter .15s, transform .15s;
+}
+.spot:hover img,
+.spot:focus-within img,
+a.spot:focus img {
+  filter: brightness(1.15) drop-shadow(0 0 6px var(--accent));
+  transform: scale(1.02);
+}
+.spot :focus,
+a.spot:focus { outline: none; }
+
+/* Message after a click: centred along the bottom, fades out */
+#msg {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 560px;
+  padding: 12px 20px;
+  background: #000;
+  border: 1px solid #fff;
+  line-height: 1.5;
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+  animation: msg-out 0.6s ease 4s forwards;
+}
+@keyframes msg-out { to { opacity: 0; } }
+
+#game {
+  --px: min(100vw / 1027, 100vh / 643);
+  --line: 1px solid #ffffff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(1027 * var(--px));
+  height: calc(643 * var(--px));
+  transform: translate(-50%, -50%);
+  background: #000;
+  font-size: calc(15 * var(--px));
+  line-height: 1.5;
+}
+
+.panel {
+  position: absolute;
+  margin: 0;
+  background: #000;
+  border: var(--line);
+  overflow: hidden;
+}
+
+#profile { left: 0;                          top: 0; width: calc(255 * var(--px)); height: calc(410 * var(--px)); padding: calc(32 * var(--px)) calc(30 * var(--px)); }
+#view    { left: calc(260 * var(--px));      top: 0; width: calc(508 * var(--px)); height: calc(410 * var(--px)); background-size: cover; background-position: center; }
+#side    { left: calc(773 * var(--px));      top: 0; right: 0;                     height: calc(410 * var(--px)); }
+
+#dialogue-box { left: 0;                     top: calc(416 * var(--px)); width: calc(725 * var(--px)); bottom: 0; padding: calc(36 * var(--px)) calc(56 * var(--px)) 0 calc(273 * var(--px)); }
+#choices      { left: calc(733 * var(--px)); top: calc(416 * var(--px)); right: 0;                     bottom: 0; }
+
+/* profile sheet*/
+#profile p { margin: 0 0 1.5em; }
+
+/* surveillance cam */
+#portrait {
+  position: absolute;
+  left: calc(2 * var(--px));
+  top: calc(2 * var(--px));
+  width: calc(172 * var(--px));
+  height: calc(143 * var(--px));
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* profile pic */
+#avatar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  width: calc(226 * var(--px));
+  height: calc(226 * var(--px));
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* object image UI */
+#figure {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: calc(250 * var(--px));
+  height: calc(373 * var(--px));
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#dialogue-header {
+  margin: 0 0 calc(15 * var(--px));
+  font-size: calc(24 * var(--px));
+  font-weight: 400;
+  line-height: 1;
+}
+/* pre-line that keeps the line breaks type in dialogue.js */
+#dialogue-content { margin: 0; max-width: calc(396 * var(--px)); white-space: pre-line; }
+
+/* options UI */
+#choices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(22 * var(--px));
+  padding: calc(16 * var(--px)) calc(36 * var(--px));
+}
+.choice {
+  position: relative;
+  max-width: calc(214 * var(--px));
+  text-align: center;
+  color: var(--text);
+  text-decoration: none;
+}
+/* > and < markers UI */
+.choice::before,
+.choice::after { position: absolute; top: 0; visibility: hidden; }
+.choice::before { content: '>'; right: calc(100% + 0.6em); }
+.choice::after  { content: '<'; left:  calc(100% + 0.6em); }
+.choice:hover, .choice:focus { color: var(--accent); outline: none; }
+.choice:hover::before, .choice:focus::before,
+.choice:hover::after,  .choice:focus::after { visibility: visible; }
+
+#next-indicator {
+  position: absolute;
+  right: calc(22 * var(--px));
+  bottom: calc(16 * var(--px));
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* typewriter visibility */
+.typing #choices .choice,
+.typing #next-indicator { visibility: hidden; }
+
+.typing.more #next-indicator { visibility: visible; }
